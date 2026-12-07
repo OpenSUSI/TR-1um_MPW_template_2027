@@ -56,7 +56,7 @@ TR-1um_MPW_template_2027/
 ├── .github/
 │   ├── actions/              # Reusable composite actions (checkout-pdk, setup-klayout)
 │   └── workflows/
-│       └── design-ci.yml     # CI/CD + GCP dispatch + MPW sign-off workflow (Prefix / Fixed)
+│       └── design-ci.yml     # Standardized CI/CD + MPW sign-off workflow (Prefix / Fixed)
 ├── docs/
 │   ├── design-spec.md        # Designer target specification (input to Gemini)
 │   └── ai-design-guide.md    # AI-Assisted Chip Design workflow guide

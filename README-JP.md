@@ -56,7 +56,7 @@ TR-1um_MPW_template_2027/
 ├── .github/
 │   ├── actions/              # 再利用可能アクション (checkout-pdk, setup-klayout)
 │   └── workflows/
-│       └── design-ci.yml     # CI/CD + GCP Cloud Batch 連携 + MPW サインオフ (Prefix / 固定)
+│       └── design-ci.yml     # 標準 CI/CD + MPW サインオフワークフロー (Prefix / 固定)
 ├── docs/
 │   ├── design-spec.md        # 設計者が記述する目標仕様書（Gemini への一次入力）
 │   └── ai-design-guide.md    # AI 支援チップ設計ワークフローガイド
