@@ -24,6 +24,7 @@ TR-1um_MPW_template_2027/
 ├── README-JP.md              # Japanese documentation (日本語版)
 ├── AGENTS.md                 # AI Agent common contract (Prefix / Fixed)
 ├── GEMINI.md                 # Gemini / Vertex AI specific instructions (Prefix / Fixed)
+├── CLAUDE.md                 # Claude Code instructions importing AGENTS.md (Prefix / Fixed)
 ├── design.yaml               # Unified project / PDK / target / CI config (Prefix schema)
 ├── pdk/                      # Official TR-1um PDK (Git Submodule) + adapter profile
 │   ├── README.md             # TR-1um PDK policy & Git Submodule guide
@@ -72,7 +73,7 @@ TR-1um_MPW_template_2027/
 | Item | Policy |
 | :--- | :--- |
 | Folder structure | **Prefix (Fixed)** |
-| `GEMINI.md` / `AGENTS.md` | **Prefix (Fixed)** |
+| `GEMINI.md` / `CLAUDE.md` / `AGENTS.md` | **Prefix (Fixed)** |
 | `design.yaml` | **Prefix (Schema Fixed)** |
 | `.github/` | **Prefix (Fixed)** |
 | `output/` | **Prefix (GCP / CI Controlled)** |
@@ -129,7 +130,7 @@ python3 scripts/package.py
 
 ### 3.2 Prompting Gemini / Antigravity (Pattern A / B / C)
 
-Because Gemini / Antigravity automatically loads [`AGENTS.md`](AGENTS.md) and [`GEMINI.md`](GEMINI.md), you do **not** need to repeat EDA pipeline steps, DRC/LVS rules, or governance constraints in your prompt.
+Because Gemini / Antigravity / Claude Code automatically loads [`AGENTS.md`](AGENTS.md), [`GEMINI.md`](GEMINI.md), or [`CLAUDE.md`](CLAUDE.md) (and `.agents/skills/` / `.claude/skills`), you do **not** need to repeat EDA pipeline steps, DRC/LVS rules, or governance constraints in your prompt.
 
 - **Pattern A — Implement & Sign Off from `docs/design-spec.md` (Standard)**:
   > Using `docs/design-spec.md` and the materials in `reference/`, implement `rtl/top.v`, `constraints/pin_order.cfg`, `constraints/timing.sdc`, and `verification/testbench/tb_top.v` for the active PDK, then run `flow/run_all.sh` and iterate until all sign-off gates (RTL/GL Sim, P&R, Precheck, DRC, LVS, STA) PASS.

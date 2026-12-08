@@ -8,8 +8,8 @@ This guide explains how designers collaborate with **Gemini / Antigravity** (or 
 
 1. **Create Your Design Repo from the Template**: Start from `OpenSUSI/TR-1um_MPW_template_2027` (`git clone --recurse-submodules`).
 2. **Author Your Specification & Reference Materials**: Describe your chip's architecture, 14-signal I/O pinout (`OSS_FRAME_GIO`), and PPA goals in [`docs/design-spec.md`](design-spec.md), place supporting datasheets/papers/diagrams in [`reference/`](../reference/README.md), and update project metadata in [`design.yaml`](../design.yaml).
-3. **Collaborate with Gemini / Antigravity**:
-   - The agent automatically reads `AGENTS.md`, `GEMINI.md`, `tools/versions.yaml`, `.agents/skills/*/SKILL.md`, `design.yaml`, `pdk/profiles/tr1um.yaml`, `docs/design-spec.md`, and `reference/`.
+3. **Collaborate with Gemini / Antigravity / Claude Code**:
+   - The agent automatically reads `AGENTS.md`, `GEMINI.md`, or `CLAUDE.md`, along with `tools/versions.yaml`, `.agents/skills/*/SKILL.md` (also linked at `.claude/skills`), `design.yaml`, `pdk/profiles/tr1um.yaml`, `docs/design-spec.md`, and `reference/`.
    - It generates/refines `rtl/top.v`, `constraints/timing.sdc`, `constraints/pin_order.cfg`, and `verification/testbench/tb_top.v`.
 4. **Run the Deterministic TR-1um EDA Pipeline (Locally, in Docker, or via GitHub Actions)**:
    ```bash
