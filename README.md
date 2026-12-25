@@ -117,16 +117,20 @@ python3 scripts/package.py
 
 ---
 
-## 3. Designer Workflow & Prompting Gemini
+## 3. Designer Workflow & Prompting AI Agents
 
-### 3.1 Clone & Prepare Your Design Repository
+### 3.1 Create & Clone Your Design Repository
 
-1. **Clone with Submodule**:
+1. **Create Your Own Repository from This Template**:
+   - On [`OpenSUSI/TR-1um_MPW_template_2027`](https://github.com/OpenSUSI/TR-1um_MPW_template_2027), click **Use this template → Create a new repository** to create your own design repository on GitHub (e.g., `https://github.com/<your-username>/<your-chip-repo>`).
+2. **Clone Your New Repository with Submodule**:
    ```bash
-   git clone --recurse-submodules <YOUR_REPO_URL>
+   git clone --recurse-submodules https://github.com/<your-username>/<your-chip-repo>.git
+   cd <your-chip-repo>
    ```
-   *(Mounts the official `OpenSUSI/TR-1um` `v2.2701.1` submodule under `pdk/tr1um/`.)*
-2. **Edit Designer Inputs**:
+   - *(Mounts the official `OpenSUSI/TR-1um` `v2.2701.1` submodule under `pdk/tr1um/`. If you forgot `--recurse-submodules`, run `git submodule update --init --recursive` inside the repository.)*
+   - *(For a local-only test without pushing to GitHub, you can also clone the template directly: `git clone --recurse-submodules https://github.com/OpenSUSI/TR-1um_MPW_template_2027.git`.)*
+3. **Edit Designer Inputs**:
    - [`design.yaml`](design.yaml): Update `project` metadata (`name`, `github_user`), `design.top_cell`, active `pdk`, and PPA `targets` (keep all schema keys intact).
    - [`docs/design-spec.md`](docs/design-spec.md): Write your target functional specification, I/O pinout, and acceptance criteria.
    - [`reference/`](reference/README.md): *(Optional)* Place reference papers, datasheets, block diagrams, protocol specs, or golden test vectors.

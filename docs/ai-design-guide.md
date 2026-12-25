@@ -6,7 +6,7 @@ This guide explains how designers collaborate with **Gemini / Antigravity** (or 
 
 ## 1. Platform Workflow
 
-1. **Create Your Design Repo from the Template**: Start from `OpenSUSI/TR-1um_MPW_template_2027` (`git clone --recurse-submodules`).
+1. **Create & Clone Your Design Repo from the Template**: Click **Use this template → Create a new repository** on [`OpenSUSI/TR-1um_MPW_template_2027`](https://github.com/OpenSUSI/TR-1um_MPW_template_2027), then clone your new repository with submodules: `git clone --recurse-submodules https://github.com/<your-username>/<your-chip-repo>.git`.
 2. **Author Your Specification & Reference Materials**: Describe your chip's architecture, 14-signal I/O pinout (`OSS_FRAME_GIO`), and PPA goals in [`docs/design-spec.md`](design-spec.md), place supporting datasheets/papers/diagrams in [`reference/`](../reference/README.md), and update project metadata in [`design.yaml`](../design.yaml).
 3. **Collaborate with Gemini / Antigravity / Claude Code / OpenAI Codex (`gpt-6.3-astra`)**:
    - The agent automatically reads `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, or `.codex/config.toml`, along with `tools/versions.yaml`, `.agents/skills/*/SKILL.md` (also linked at `.claude/skills`), `design.yaml`, `pdk/profiles/tr1um.yaml`, `docs/design-spec.md`, and `reference/`.

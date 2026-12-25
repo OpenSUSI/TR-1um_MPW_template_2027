@@ -119,17 +119,22 @@ python3 scripts/package.py
 
 ---
 
-## 3. 設計者ワークフローと Gemini への指令方法
+## 3. 設計者ワークフローと AI エージェントへの指令方法
 
-### 3.1 テンプレートの Clone と事前準備
+### 3.1 設計リポジトリの作成・Clone と事前準備
 
-1. **Submodule を含めて Clone する**:
+1. **このテンプレートから自分の設計リポジトリを作成する**:
+   - [`OpenSUSI/TR-1um_MPW_template_2027`](https://github.com/OpenSUSI/TR-1um_MPW_template_2027) ページ右上の **Use this template → Create a new repository** から、ご自身の設計リポジトリ（例：`https://github.com/<your-username>/<your-chip-repo>`）を作成します。
+
+2. **作成した自分のリポジトリを Submodule を含めて Clone する**:
    ```bash
-   git clone --recurse-submodules <YOUR_REPO_URL>
+   git clone --recurse-submodules https://github.com/<your-username>/<your-chip-repo>.git
+   cd <your-chip-repo>
    ```
-   *(公式 `OpenSUSI/TR-1um` の `v2.2701.1` サブモジュールが `pdk/tr1um/` にマウントされます。)*
+   - *(公式 `OpenSUSI/TR-1um` の `v2.2701.1` サブモジュールが `pdk/tr1um/` にマウントされます。`--recurse-submodules` を忘れた場合は、リポジトリ内で `git submodule update --init --recursive` を実行してください。)*
+   - *(GitHub へ push せずローカル検証だけ試す場合は、テンプレート本体を直接 `git clone --recurse-submodules https://github.com/OpenSUSI/TR-1um_MPW_template_2027.git` しても動作します。)*
 
-2. **設計者側の入力ファイルを編集・配置する**:
+3. **設計者側の入力ファイルを編集・配置する**:
    - [`design.yaml`](design.yaml): `project`（設計名・`github_user`）、`design.top_cell`、使用する `pdk`、PPA 目標（`targets`）の **値のみ** 更新します（スキーマキーは削除しないこと）。
    - [`docs/design-spec.md`](docs/design-spec.md): 設計したい回路の機能仕様、ピン配置、受け入れ条件を記述します（日本語・英語どちらでも可）。
    - [`reference/`](reference/README.md): *(任意)* 参考論文、データシート、ブロック図、プロトコル仕様、期待値ベクタなどの参考資料を配置します。
